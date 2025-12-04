@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pulse — Online Magazine</title>
+  <style>
+    /* Simple responsive magazine layout */
+    :root{--bg:#f4f6f8;--card:#fff;--accent:#d63384;--muted:#6b7280;--maxw:1100px}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, Roboto, "Segoe UI", Arial; background:var(--bg); color:#111; padding:24px; display:flex; justify-content:center}
+    .wrap{max-width:var(--maxw);width:100%}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+    header .brand{display:flex;flex-direction:column}
+    header h1{margin:0;font-size:1.4rem}
+    header p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:#111;background:rgba(0,0,0,0.04);font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-bottom:18px}
+    .lead{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.06)}
+    .lead h2{margin:0 0 8px}
+    .lead p{color:var(--muted)}
+    .lead img{width:100%;border-radius:10px;margin-top:12px}
+
+    .sidebar-card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.04)}
+
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+
+    .sections{display:grid;gap:12px}
+    .section{background:var(--card);padding:14px;border-radius:12px}
+    .section h3{margin:0 0 12px}
+    .article{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+    .article img{width:110px;height:70px;object-fit:cover;border-radius:8px}
+    .article .meta{font-size:0.9rem;color:var(--muted)}
+
+    .featured{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .featured .card{overflow:hidden}
+    .featured img{width:100%;height:160px;object-fit:cover}
+
+    /* subscription */
+    .subscribe input[type=email]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-bottom:8px}
+    .subscribe button{width:100%;padding:10px;border-radius:8px;background:var(--accent);color:#fff;border:0;cursor:pointer}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .featured img{height:120px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Pulse</h1>
+        <p>Daily ideas, analysis & culture</p>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#world">World</a>
+        <a href="#tech">Tech</a>
+        <a href="#health">Health</a>
+        <a href="#finance">Finance</a>
+        <a href="#culture">Culture</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="lead">
+        <span style="font-weight:700;color:var(--accent);font-size:0.9rem">Featured</span>
+        <h2>How cities are redesigning public space for people</h2>
+        <p class="muted">Design thinking, community-led projects and small wins that changed neighbourhoods for the better.</p>
+        <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?w=1200" alt="public space">
+      </div>
+
+      <aside class="sidebar-card">
+        <h4 style="margin-top:0">Subscribe</h4>
+        <p style="margin-bottom:10px;color:var(--muted)">Get weekly highlights and free newsletters</p>
+        <form class="subscribe" onsubmit="event.preventDefault();alert('Thanks — subscription saved locally!')">
+          <input type="email" placeholder="Your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
+        <strong>Editors’ picks</strong>
+        <ul style="margin-top:10px;padding-left:18px;color:var(--muted)">
+          <li><a href="#" style="text-decoration:none;color:inherit">The rise of micro-entrepreneurship</a></li>
+          <li><a href="#" style="text-decoration:none;color:inherit">Why slow travel matters</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="grid">
+      <main>
+        <section class="sections">
+          <div class="section" id="world">
+            <h3>World</h3>
+            <div class="article">
+              <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=600" alt="world news">
+              <div>
+                <strong>New climate agreements take shape at international talks</strong>
+                <div class="meta">Nov 12, 2025 • Analysis</div>
+              </div>
+            </div>
+
+            <div class="article">
+              <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600" alt="city">
+              <div>
+                <strong>Cities pilot green alley programs</strong>
+                <div class="meta">Nov 8, 2025 • Report</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="tech">
+            <h3>Tech</h3>
+            <div class="featured">
+              <div class="card">
+                <img src="https://images.unsplash.com/photo-1508873699372-7ae0f0d6b9b3?w=1200" alt="ai">
+                <div style="padding:10px">
+                  <strong>AI tools that help small businesses</strong>
+                  <div class="meta">Nov 20, 2025</div>
+                  <p style="color:var(--muted);margin-top:8px">A practical guide to picking and using inexpensive AI services to save time.</p>
+                </div>
+              </div>
+
+              <div class="card">
+                <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=1200" alt="code">
+                <div style="padding:10px">
+                  <strong>Confident coding: lessons from beginners</strong>
+                  <div class="meta">Nov 17, 2025</div>
+                  <p style="color:var(--muted);margin-top:8px">How learning by doing beats perfect planning.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="health">
+            <h3>Health</h3>
+            <div class="article">
+              <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600" alt="health">
+              <div>
+                <strong>Simple habits for better sleep</strong>
+                <div class="meta">Oct 30, 2025 • Wellness</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="finance">
+            <h3>Finance</h3>
+            <div class="article">
+              <img src="https://images.unsplash.com/photo-1486401899868-0e435ed85126?w=600" alt="finance">
+              <div>
+                <strong>How to build an emergency fund in 6 months</strong>
+                <div class="meta">Nov 2, 2025 • Personal Finance</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="culture">
+            <h3>Culture</h3>
+            <div class="article">
+              <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600" alt="culture">
+              <div>
+                <strong>Neighborhood art projects bringing people together</strong>
+                <div class="meta">Oct 25, 2025</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <div class="sidebar-card">
+          <h4 style="margin-top:0">Featured author</h4>
+          <p style="color:var(--muted)">Asha Verma — urbanist & writer</p>
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt="author" style="width:100%;border-radius:8px;margin-top:10px">
+          <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9">
+          <h4>Popular</h4>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li><a href="#" style="color:inherit;text-decoration:none">Guide to sustainable travel</a></li>
+            <li><a href="#" style="color:inherit;text-decoration:none">Budgeting for early career</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card" style="margin-top:12px">
+          <h4 style="margin-top:0">Newsletter archives</h4>
+          <p style="color:var(--muted)">Browse past issues</p>
+          <ol style="padding-left:18px;color:var(--muted)">
+            <li>Issue — Oct 2025</li>
+            <li>Issue — Sep 2025</li>
+          </ol>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      <p>Pulse • An independent online magazine — © 2025</p>
+    </footer>
+  </div>
+</body>
+</html>
